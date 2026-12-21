@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>部落皇室 · 双河争锋</title><link rel="stylesheet" href="style.css">
+<main class="fort"><header><div><b>部落皇室</b>　双河争锋</div><a href="board.html">玩家提案与 Git 树 ↗</a></header>
+<div class="bar"><select id="mode" aria-label="模式"><option value="bot">人机练习</option><option value="local">同屏双人</option><option value="room">在线双人</option></select>
+<select id="rate" aria-label="补给"><option value="1">标准补给</option><option value="2">双倍补给</option></select>
+<button id="start">开始对战</button><button id="pause" disabled>暂停</button><button id="link" hidden>复制邀请</button><strong id="time">01:30</strong></div>
+<div class="arena"><canvas id="field" width="1500" height="642" aria-label="青方在左，赤方在右，上下两座桥各有两军对垒。"></canvas><div id="banner" hidden></div></div>
+<div id="tips" role="status">先选一路，再点兵种。率先攻破一座敌塔就赢。</div>
+<div id="controls"></div><details><summary>玩法、快捷键和房间说明</summary>
+<p>每方两塔各 240 耐久。先破敌方任意一塔即胜，同一步同时破塔算平。90 秒后比较两塔总耐久。开局 6 粮，最多 10 粮，标准每 2 秒恢复 1 粮。点路线再点兵种，系统自动行军与交战。攻城犀无视敌军直奔塔，注意用岩卫掩护星弩。</p>
+<p>同屏双人可用键盘。青方 Q / A 选上、下路，1 至 4 出兵。赤方 O / L 选路，7、8、9、0 出兵。人机和同屏可以暂停。在线对战由房主选补给档位，创建房间后发邀请给同学，第二人点加入后开局。离开或断线结束本局，重赛请另建房间。在线对局仅限两人，链接请私下分享。</p></details></main><script src="battle.js"></script><script src="game.js"></script></html>

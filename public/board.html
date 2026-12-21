@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>部落皇室 · 玩家提案</title><link rel="stylesheet" href="style.css">
+<main><header><div>✦　TWIN FORTS　/　协作台</div><a href="index.html">返回游戏 ↗</a></header>
+<div class="hero"><div><small>PLAYER LAB　/　公开留言板</small><h1>你想改变哪条规则？</h1></div><button id="sync">刷新</button></div>
+<div class="board"><section><form id="form"><label for="prompt">写下你的 Prompt，或导入纯文本</label>
+<textarea id="prompt" rows="4" minlength="5" maxlength="320" required placeholder="我想让对局更紧张。能否加一个双倍补给选项，同时保证双方受益一样？"></textarea>
+<div class="pair"><label><input id="file" type="file" accept=".txt,.md,text/plain" hidden><span style="cursor:pointer;color:#a1e7e1">＋ 导入 TXT / MD</span></label><button type="submit">公开提交</button></div>
+<small>5 至 320 字。内容公开，请勿填写个人信息、链接或密钥。提案经人评审，不能直接运行。按编号在 PR 标题中关联。</small><p id="msg" role="status"></p></form>
+<h2>最近的提案</h2><div id="ideas"></div></section>
+<section><a href="https://github.com/Surakahn/tribal-crown" target="_blank" rel="noopener">Surakahn / tribal-crown ↗</a><h2>分支与合并请求</h2><div id="refs"></div><h2>Git 提交树</h2><small id="status">正在读取主线…</small><div id="tree"></div></section></div></main><script src="board.js"></script></html>
