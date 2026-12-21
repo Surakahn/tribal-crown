@@ -1,7 +1,7 @@
 const B=window.Battle,$=id=>document.getElementById(id),c=$('field').getContext('2d'),sky=document.createElement('canvas')
 sky.width=1500;sky.height=642;c.scale(1.5,1.5)
 const rows=[113,315],colors=['#42ddcf','#ff7856'],shades=['#095a63','#972e25']
-let s=B.start(),lane=[0,0],playing=false,hold=false,online=false,socket=null,seat=0,frame=0,code=location.hash.slice(1),last='',lastDraw=0
+let notice=0,s=B.start(),lane=[0,0],playing=false,hold=false,online=false,socket=null,seat=0,frame=0,code=location.hash.slice(1),last='',lastDraw=0
 function oval(g,x,y,a,b,col){g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fillStyle=col;g.fill()}
 function poly(g,pts,col,stroke){g.beginPath();pts.forEach(p=>g.lineTo(...p));g.closePath();g.fillStyle=col;g.fill();if(stroke){g.lineWidth=1.6;g.strokeStyle=stroke;g.stroke()}}
 function rect(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
@@ -75,7 +75,7 @@ function build(){
 function select(j,l){lane[j]=l;$('u'+j).classList.toggle('here',!l);$('d'+j).classList.toggle('here',!!l)}
 function order(j,k){
  if(!playing||hold||s.result){msg('请先开始或继续对局。');return}
- if(s.food[j]<B.units[k].cost*40){msg('军粮不足，未扣粮。等补给或改派其他兵种。');return}
+ if(s.food[j]<B.units[k].cost*40){notice=Date.now()+1500;msg(B.units[k].name+'还差 '+(B.units[k].cost-Math.floor(s.food[j]/40))+' 粮，未扣粮、未出兵。');return}
  if(online){if(socket?.readyState===1)socket.send(JSON.stringify([lane[j],k]));return}
  if(B.send(s,j,lane[j],k)){msg((j?'赤方':'青方')+'从'+(lane[j]?'下路':'上路')+'派出'+B.units[k].name+'，消耗 '+B.units[k].cost+' 粮。');draw()}
 }
@@ -93,15 +93,15 @@ function room(){
  ws.onmessage=e=>{let d=JSON.parse(e.data)
  if(d.error){banner(d.error);return}
  if(d.side!=null){seat=d.side;build();$('link').hidden=seat!==0;$('start').textContent='离开房间';$('rate').value=d.rate;banner('等待对手加入');msg('复制邀请链接发给同学，两人到齐自动开始。')}
- if(d.state){s=d.state;playing=true;banner();draw();if(s.result){finish();return}msg('你是'+(seat?'赤方，守右侧。':'青方，守左侧。')+' 对局进行中。')}
+ if(d.state){s=d.state;playing=true;banner();draw();if(s.result){finish();return}if(Date.now()>notice)msg('你是'+(seat?'赤方，守右侧。':'青方，守左侧。')+' 对局进行中。')}
  }
  ws.onclose=()=>{if(s.result)return;playing=false;online=false;code='';history.replaceState(null,'',location.pathname);$('link').hidden=true;banner('房间已关闭');msg('连接已结束，对手离开或房间已满。可重新创建。');$('start').textContent='创建房间'}
 }
 $('mode').onchange=()=>{code='';if(location.hash)history.replaceState(null,'',location.pathname);reset()}
-$('rate').onchange=()=>{if(online||playing){$('rate').value=s.rate;msg('对战中不能更换补给。重开前可先切换模式。')}else reset()}
+$('rate').onchange=()=>{if(online||playing){$('rate').value=s.rate;msg('先切换模式结束对局，再选择补给。')}else reset()}
 $('start').onclick=()=>{
  if(online&&!s.result){code='';history.replaceState(null,'',location.pathname);reset();return}
- reset();if($('mode').value==='room'){room();return}
+ reset();$('mode').blur();if($('mode').value==='room'){room();return}
  playing=true;$('pause').disabled=false;$('start').textContent='重新开局';msg('开战！你可以换路偷袭，也可以留粮防守。')
 }
 $('link').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);msg('已复制本局邀请链接，发给一名同学。')}catch{prompt('复制房间链接',location.href)}}
